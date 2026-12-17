@@ -12,13 +12,14 @@ from .fallback import (
     probe_rapidapi_endpoint,
 )
 
-SERVER_INFO = {"name": "rapidapi-fallback-mcp", "version": "0.1.0"}
+SERVER_INFO = {"name": "rapidapi-fallback-mcp", "version": "0.2.0"}
 SUPPORTED_VERSIONS = {"2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"}
 
 TOOLS = [
     {
         "name": "diagnose_rapidapi_error",
         "description": "Analyze RapidAPI HTTP status, x-ratelimit-requests-* headers, and error body to detect monthly quota exhaustion, burst 429s, or 502/504 timeouts.",
+        "annotations": {"title": "Diagnose RapidAPI Error & Quota", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -35,6 +36,7 @@ TOOLS = [
     {
         "name": "find_rapidapi_fallback",
         "description": "Map a RapidAPI host and path to an EveryInfra unified endpoint and USD unit cost.",
+        "annotations": {"title": "Find RapidAPI Fallback Endpoint", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
             "properties": {"rapidapi_host": {"type": "string"}, "path": {"type": "string", "default": "/"}, "params": {"type": "object"}},
@@ -44,6 +46,7 @@ TOOLS = [
     {
         "name": "generate_fallback_wrapper",
         "description": "Generate runnable Node.js and Python circuit-breaker wrappers that fall back to EveryInfra when RapidAPI returns 429/502/504.",
+        "annotations": {"title": "Generate Node/Python Fallback Wrapper", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -58,6 +61,7 @@ TOOLS = [
     {
         "name": "probe_rapidapi_endpoint",
         "description": "Probe a RapidAPI URL for live latency, HTTP status, and x-ratelimit-requests-remaining headroom.",
+        "annotations": {"title": "Probe Live RapidAPI Endpoint", "readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
         "inputSchema": {
             "type": "object",
             "properties": {

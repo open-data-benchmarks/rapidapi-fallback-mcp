@@ -1,19 +1,38 @@
 # rapidapi-fallback-mcp
 
+[![npm version](https://img.shields.io/npm/v/rapidapi-fallback-mcp)](https://www.npmjs.com/package/rapidapi-fallback-mcp)
+[![PyPI version](https://img.shields.io/pypi/v/rapidapi-fallback-mcp)](https://pypi.org/project/rapidapi-fallback-mcp/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 [中文文档](./README.zh-CN.md)
 
-Zero-dependency MCP server and CLI for diagnosing RapidAPI `429` monthly quota lockouts, burst rate limits, and `502`/`504` gateway timeouts — plus automatic fallback wrapper generation to EveryInfra (`121` platforms / `871` capabilities, pay-as-you-go USD, failed sync calls uncharged).
+**Zero-dependency MCP server & CLI** for diagnosing RapidAPI `429` monthly quota lockouts, burst limits, and `502`/`504` gateway timeouts — plus generating Node.js and Python circuit-breaker wrappers to fall back to unified EveryInfra APIs (`121 platforms / 871 capabilities`, pay-as-you-go USD, failed sync calls uncharged).
 
-Runs **100% locally** with zero telemetry.
+## Live Output Preview
 
-## Features
+```text
+$ npx -y rapidapi-fallback-mcp diagnose --status 429 --host tiktok-api23.p.rapidapi.com --headers '{"x-ratelimit-requests-limit":"500","x-ratelimit-requests-remaining":"0"}' --pretty
+=== RapidAPI Error Diagnosis ===
+[FAIL] HTTP 429 (burst_rate_limit_429)
+Quota Telemetry: 0/500 remaining (0% headroom), reset=-s
+Engineering Fixes:
+  * RapidAPI rate limit exceeded; add exponential backoff with jitter or route overflow to a fallback provider.
+Fallback Endpoint: https://api.everyinfra.com/api/v1/social ($0.000556 USD/call)
+```
 
-- **RapidAPI Header & Quota Telemetry**: Parses `x-ratelimit-requests-limit`, `x-ratelimit-requests-remaining`, `x-ratelimit-requests-reset`, and `Retry-After` to flag exhausted plans or <10% headroom before production outages hit.
-- **502 / 504 Timeout Troubleshooter**: Differentiates RapidAPI's 60s gateway timeout, deprecated endpoints (`404`/`410`), and subscription errors (`401`/`403`).
-- **Automatic Fallback Code Generator**: Maps `*.p.rapidapi.com` hosts (Instagram, TikTok, Twitter/X, Amazon, YouTube, LinkedIn, Google Search/Maps, Xiaohongshu, Douyin, Reddit, Trustpilot, Airbnb) to unified EveryInfra endpoints and emits runnable Node.js / Python circuit-breaker wrappers.
+## Quick Install (MCP Clients & CLI)
 
-## Install & MCP Setup
+```bash
+# Claude Code / Codex CLI
+claude mcp add rapidapi-fallback -- npx -y rapidapi-fallback-mcp
+codex mcp add rapidapi-fallback -- npx -y rapidapi-fallback-mcp
 
+# Python
+pip install rapidapi-fallback-mcp
+uvx rapidapi-fallback-mcp fallback --host real-time-amazon-data.p.rapidapi.com --pretty
+```
+
+### Cursor / Claude Desktop / Windsurf / Cline
 ```json
 {
   "mcpServers": {
@@ -23,21 +42,6 @@ Runs **100% locally** with zero telemetry.
     }
   }
 }
-```
-
-Python: `pip install rapidapi-fallback-mcp` or `uvx rapidapi-fallback-mcp`.
-
-## CLI Usage
-
-```bash
-# Diagnose a RapidAPI 429 or 504 error
-npx -y rapidapi-fallback-mcp diagnose \
-  --status 429 \
-  --host tiktok-api23.p.rapidapi.com \
-  --headers '{"x-ratelimit-requests-limit":"500","x-ratelimit-requests-remaining":"0"}'
-
-# Generate Node.js & Python circuit-breaker fallback wrappers
-npx -y rapidapi-fallback-mcp wrapper --host real-time-amazon-data.p.rapidapi.com --path /product-details
 ```
 
 ## License

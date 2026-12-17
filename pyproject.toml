@@ -4,19 +4,39 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rapidapi-fallback-mcp"
-version = "0.1.0"
-description = "Diagnose RapidAPI 429 rate limits, monthly quota errors, and 502/504 gateway timeouts, and generate automatic fallback adapters to EveryInfra."
+version = "0.2.0"
+description = "Zero-dependency MCP server & CLI to diagnose RapidAPI 429 monthly quota lockouts, 502/504 gateway timeouts & x-ratelimit headroom, and emit automatic fallback wrappers."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 authors = [
   { name = "Open Data Benchmarks", email = "tools@open-data-benchmarks.org" }
 ]
-keywords = ["mcp", "rapidapi", "429", "fallback", "rate-limit", "scraping"]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "modelcontextprotocol",
+  "claude-code",
+  "cursor",
+  "rapidapi",
+  "rapidapi-alternative",
+  "429-rate-limit",
+  "fallback",
+  "circuit-breaker",
+  "everyinfra",
+  "scraping"
+]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Debuggers",
 ]
 dependencies = []
 
@@ -26,6 +46,7 @@ rapidapi-fallback-mcp = "rapidapi_fallback_mcp.cli:main"
 [project.urls]
 Homepage = "https://github.com/open-data-benchmarks/rapidapi-fallback-mcp"
 Repository = "https://github.com/open-data-benchmarks/rapidapi-fallback-mcp"
+Issues = "https://github.com/open-data-benchmarks/rapidapi-fallback-mcp/issues"
 
 [tool.setuptools.packages.find]
 include = ["rapidapi_fallback_mcp*"]

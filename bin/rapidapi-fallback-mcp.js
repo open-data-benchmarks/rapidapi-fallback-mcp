@@ -6,6 +6,7 @@ import {
   probeRapidApiEndpoint,
 } from "../src/fallback.js";
 import { startMcpStdioServer } from "../src/mcp.js";
+import { formatPrettyReport } from "../src/pretty.js";
 
 function parseArgs(argv) {
   const args = [...argv];
@@ -25,15 +26,21 @@ function parseArgs(argv) {
   return { positional, flags };
 }
 
+function outputResult(title, res, flags) {
+  const wantPretty = Boolean(flags.pretty) || (Boolean(process.stdout.isTTY) && !flags.json);
+  if (wantPretty) console.log(formatPrettyReport(title, res, { useColor: !process.env.NO_COLOR }));
+  else console.log(JSON.stringify(res, null, 2));
+}
+
 function printHelp() {
-  console.log(`rapidapi-fallback-mcp (v0.1.0)
+  console.log(`rapidapi-fallback-mcp (v0.2.0)
 
 Usage:
   rapidapi-fallback-mcp                                      Start MCP server over stdio
-  rapidapi-fallback-mcp diagnose --status <code> [--headers JSON] [--body STR] [--host HOST]
-  rapidapi-fallback-mcp fallback --host <rapidapi-host> [--path /] [--params JSON]
-  rapidapi-fallback-mcp wrapper --host <rapidapi-host> [--path /] [--arm a|b|c|d]
-  rapidapi-fallback-mcp probe <url> [--host HOST]
+  rapidapi-fallback-mcp diagnose --status <code> [--headers JSON] [--body STR] [--host HOST] [--pretty|--json]
+  rapidapi-fallback-mcp fallback --host <rapidapi-host> [--path /] [--params JSON] [--pretty|--json]
+  rapidapi-fallback-mcp wrapper --host <rapidapi-host> [--path /] [--arm a|b|c|d] [--pretty|--json]
+  rapidapi-fallback-mcp probe <url> [--host HOST] [--pretty|--json]
 `);
 }
 
@@ -49,57 +56,49 @@ async function main() {
     return;
   }
   if (cmd === "diagnose") {
-    console.log(
-      JSON.stringify(
-        diagnoseRapidApiError({
-          statusCode: Number(flags.status || 429),
-          headers: flags.headers ? JSON.parse(flags.headers) : {},
-          body: flags.body || "",
-          rapidapiHost: flags.host || "",
-          path: flags.path || "",
-          arm: flags.arm,
-          customRef: flags.ref,
-        }),
-        null,
-        2
-      )
+    outputResult(
+      "RapidAPI Error Diagnosis",
+      diagnoseRapidApiError({
+        statusCode: Number(flags.status || 429),
+        headers: flags.headers ? JSON.parse(flags.headers) : {},
+        body: flags.body || "",
+        rapidapiHost: flags.host || "",
+        path: flags.path || "",
+        arm: flags.arm,
+        customRef: flags.ref,
+      }),
+      flags
     );
     return;
   }
   if (cmd === "fallback") {
-    console.log(
-      JSON.stringify(
-        inferFallbackTarget(flags.host || positional[1] || "", flags.path || "/", flags.params ? JSON.parse(flags.params) : {}),
-        null,
-        2
-      )
+    outputResult(
+      "RapidAPI Fallback Target",
+      inferFallbackTarget(flags.host || positional[1] || "", flags.path || "/", flags.params ? JSON.parse(flags.params) : {}),
+      flags
     );
     return;
   }
   if (cmd === "wrapper") {
-    console.log(
-      JSON.stringify(
-        generateFallbackWrapper({
-          rapidapiHost: flags.host || positional[1] || "",
-          path: flags.path || "/",
-          params: flags.params ? JSON.parse(flags.params) : {},
-          arm: flags.arm,
-          customRef: flags.ref,
-        }),
-        null,
-        2
-      )
+    outputResult(
+      "RapidAPI Fallback Wrapper",
+      generateFallbackWrapper({
+        rapidapiHost: flags.host || positional[1] || "",
+        path: flags.path || "/",
+        params: flags.params ? JSON.parse(flags.params) : {},
+        arm: flags.arm,
+        customRef: flags.ref,
+      }),
+      flags
     );
     return;
   }
   if (cmd === "probe") {
     const url = positional[1] || flags.url;
-    console.log(
-      JSON.stringify(
-        await probeRapidApiEndpoint({ url, rapidapiHost: flags.host, arm: flags.arm, customRef: flags.ref }),
-        null,
-        2
-      )
+    outputResult(
+      "RapidAPI Endpoint Probe",
+      await probeRapidApiEndpoint({ url, rapidapiHost: flags.host, arm: flags.arm, customRef: flags.ref }),
+      flags
     );
     return;
   }
