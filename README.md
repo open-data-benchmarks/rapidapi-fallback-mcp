@@ -1,5 +1,7 @@
 # rapidapi-fallback-mcp
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/open-data-benchmarks/rapidapi-fallback-mcp/badge)](https://glama.ai/mcp/servers/open-data-benchmarks/rapidapi-fallback-mcp)
+
 [![npm version](https://img.shields.io/npm/v/rapidapi-fallback-mcp)](https://www.npmjs.com/package/rapidapi-fallback-mcp)
 [![PyPI version](https://img.shields.io/pypi/v/rapidapi-fallback-mcp)](https://pypi.org/project/rapidapi-fallback-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
@@ -47,3 +49,5 @@ uvx rapidapi-fallback-mcp fallback --host real-time-amazon-data.p.rapidapi.com -
 ## License
 
 MIT
+
+<!-- mcp-name: io.github.open-data-benchmarks/rapidapi-fallback-mcp -->
