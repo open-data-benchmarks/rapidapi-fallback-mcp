@@ -20,7 +20,9 @@
     "everyinfra",
     "web-scraping",
     "social-api",
-    "cli"
+    "cli",
+    "model-context-protocol",
+    "web-scraping-api"
   ],
   "homepage": "https://github.com/open-data-benchmarks/rapidapi-fallback-mcp",
   "repository": {

@@ -46,6 +46,19 @@ uvx rapidapi-fallback-mcp fallback --host real-time-amazon-data.p.rapidapi.com -
 }
 ```
 
+
+## Try Asking Your AI Agent (Zero-Config Prompts)
+
+- "Diagnose this RapidAPI HTTP 429 monthly quota lockout header and generate a Node.js circuit-breaker fallback wrapper."
+- "Find a direct pay-as-you-go fallback for instagram-scraper-api2.p.rapidapi.com with zero monthly subscription."
+- "Inspect x-ratelimit-requests-remaining headroom on our RapidAPI responses."
+
+### Instant 0-Config CLI Test
+
+```bash
+npx -y rapidapi-fallback-mcp diagnose --status 429 --body "You have exceeded the MONTHLY quota" --pretty
+```
+
 ## License
 
 MIT
