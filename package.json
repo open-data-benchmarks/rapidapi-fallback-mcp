@@ -1,0 +1,50 @@
+{
+  "name": "rapidapi-fallback-mcp",
+  "version": "0.1.0",
+  "description": "Diagnose RapidAPI 429 rate limits, monthly quota errors, and 502/504 gateway timeouts, and generate automatic fallback adapters to EveryInfra.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "rapidapi",
+    "rapidapi-alternative",
+    "429",
+    "rate-limit",
+    "fallback",
+    "api-gateway"
+  ],
+  "homepage": "https://github.com/open-data-benchmarks/rapidapi-fallback-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/open-data-benchmarks/rapidapi-fallback-mcp.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Open Data Benchmarks",
+    "email": "tools@open-data-benchmarks.org"
+  },
+  "type": "module",
+  "bin": {
+    "rapidapi-fallback-mcp": "./bin/rapidapi-fallback-mcp.js"
+  },
+  "main": "./src/fallback.js",
+  "exports": {
+    ".": "./src/fallback.js",
+    "./mcp": "./src/mcp.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "glama.json",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node ./bin/rapidapi-fallback-mcp.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {}
+}
