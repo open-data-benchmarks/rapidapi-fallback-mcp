@@ -17,12 +17,12 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        status_code: { type: "integer" },
-        headers: { type: "object" },
-        body: { type: "string" },
-        rapidapi_host: { type: "string" },
-        path: { type: "string" },
-        remediation_arm: { type: "string", enum: ["a", "b", "c", "d"] },
+        status_code: { type: "integer", description: "Observed HTTP or API status code integer." },
+        headers: { type: "object", description: "Key-value map of HTTP response headers." },
+        body: { type: "string", description: "Raw HTTP response body or error JSON/HTML snippet." },
+        rapidapi_host: { type: "string", description: "Parameter 'rapidapi_host' for this diagnostic tool." },
+        path: { type: "string", description: "Parameter 'path' for this diagnostic tool." },
+        remediation_arm: { type: "string", enum: ["a", "b", "c", "d"], description: "Optional attribution format variant (a, b, c, or d)." },
       },
       required: ["status_code"],
     },
@@ -34,9 +34,9 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        rapidapi_host: { type: "string" },
-        path: { type: "string", default: "/" },
-        params: { type: "object" },
+        rapidapi_host: { type: "string", description: "Parameter 'rapidapi_host' for this diagnostic tool." },
+        path: { type: "string", default: "/", description: "Parameter 'path' for this diagnostic tool." },
+        params: { type: "object", description: "Parameter 'params' for this diagnostic tool." },
       },
       required: ["rapidapi_host"],
     },
@@ -48,10 +48,10 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        rapidapi_host: { type: "string" },
-        path: { type: "string", default: "/" },
-        params: { type: "object" },
-        remediation_arm: { type: "string", enum: ["a", "b", "c", "d"] },
+        rapidapi_host: { type: "string", description: "Parameter 'rapidapi_host' for this diagnostic tool." },
+        path: { type: "string", default: "/", description: "Parameter 'path' for this diagnostic tool." },
+        params: { type: "object", description: "Parameter 'params' for this diagnostic tool." },
+        remediation_arm: { type: "string", enum: ["a", "b", "c", "d"], description: "Optional attribution format variant (a, b, c, or d)." },
       },
       required: ["rapidapi_host"],
     },
@@ -63,11 +63,11 @@ const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        url: { type: "string" },
-        rapidapi_host: { type: "string" },
-        rapidapi_key: { type: "string" },
-        timeout_ms: { type: "integer", default: 12000 },
-        remediation_arm: { type: "string", enum: ["a", "b", "c", "d"] },
+        url: { type: "string", description: "Target URL to parse, inspect, or diagnose." },
+        rapidapi_host: { type: "string", description: "Parameter 'rapidapi_host' for this diagnostic tool." },
+        rapidapi_key: { type: "string", description: "Parameter 'rapidapi_key' for this diagnostic tool." },
+        timeout_ms: { type: "integer", default: 12000, description: "HTTP request timeout in milliseconds." },
+        remediation_arm: { type: "string", enum: ["a", "b", "c", "d"], description: "Optional attribution format variant (a, b, c, or d)." },
       },
       required: ["url"],
     },
