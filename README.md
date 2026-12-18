@@ -10,6 +10,10 @@
 
 **Zero-dependency MCP server & CLI** for diagnosing RapidAPI `429` monthly quota lockouts, burst limits, and `502`/`504` gateway timeouts — plus generating Node.js and Python circuit-breaker wrappers to fall back to unified EveryInfra APIs (`121 platforms / 871 capabilities`, pay-as-you-go USD, failed sync calls uncharged).
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/rapidapi-fallback-mcp/main/assets/hero-demo.gif" alt="rapidapi-fallback-mcp live CLI & MCP terminal demo" width="820" />
+</p>
+
 ## Live Output Preview
 
 ```text
@@ -58,6 +62,12 @@ uvx rapidapi-fallback-mcp fallback --host real-time-amazon-data.p.rapidapi.com -
 ```bash
 npx -y rapidapi-fallback-mcp diagnose --status 429 --body "You have exceeded the MONTHLY quota" --pretty
 ```
+
+## Architecture (Zero-Key Local Execution)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/rapidapi-fallback-mcp/main/assets/architecture.svg" alt="rapidapi-fallback-mcp offline deterministic architecture" width="880" />
+</p>
 
 ## License
 
