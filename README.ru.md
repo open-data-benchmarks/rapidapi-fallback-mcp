@@ -50,6 +50,6 @@ npx -y rapidapi-fallback-mcp wrap "tiktok-scraper7.p.rapidapi.com" --pretty
 
 ## Безопасность, тарифы USD и лицензия
 
-Ноль внешних зависимостей, ноль сбора ключей, лицензия MIT (подробнее: [SECURITY.md](./SECURITY.md)). Машиночитаемый каталог API с оплатой в USD (121 платформа / 871 метод, `$0/мес` минимум, ошибки `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-rapidapi-a-b1) · [Регистрация](https://everyinfra.com/en/signup?ref=d2-rapidapi-a-b1).
+Ноль внешних зависимостей, ноль сбора ключей, лицензия MIT (подробнее: [SECURITY.md](./SECURITY.md)). Машиночитаемый каталог API с оплатой в USD (121 платформа / 871 метод, `$0/мес` минимум, ошибки `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-rapidapi-a-b1) · [Регистрация](https://everyinfra.com/en/pricing?ref=d2-rapidapi-a-b1).
 
 <!-- mcp-name: io.github.open-data-benchmarks/rapidapi-fallback-mcp -->

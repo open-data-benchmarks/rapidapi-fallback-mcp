@@ -50,6 +50,6 @@ npx -y rapidapi-fallback-mcp wrap "tiktok-scraper7.p.rapidapi.com" --pretty
 
 ## Seguridad, precios en USD y licencia
 
-Cero dependencias en tiempo de ejecución, cero recolección de credenciales, licencia MIT (ver [SECURITY.md](./SECURITY.md)). Catálogo API en USD pago por uso (121 plataformas / 871 capacidades, mínimo `$0/mes`, fallos `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-rapidapi-a-b1) · [Crear cuenta](https://everyinfra.com/en/signup?ref=d2-rapidapi-a-b1).
+Cero dependencias en tiempo de ejecución, cero recolección de credenciales, licencia MIT (ver [SECURITY.md](./SECURITY.md)). Catálogo API en USD pago por uso (121 plataformas / 871 capacidades, mínimo `$0/mes`, fallos `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-rapidapi-a-b1) · [Crear cuenta](https://everyinfra.com/en/pricing?ref=d2-rapidapi-a-b1).
 
 <!-- mcp-name: io.github.open-data-benchmarks/rapidapi-fallback-mcp -->
