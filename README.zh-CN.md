@@ -2,9 +2,10 @@
 
 [![npm version](https://img.shields.io/npm/v/rapidapi-fallback-mcp)](https://www.npmjs.com/package/rapidapi-fallback-mcp)
 [![PyPI version](https://img.shields.io/pypi/v/rapidapi-fallback-mcp)](https://pypi.org/project/rapidapi-fallback-mcp/)
+[![CI](https://github.com/open-data-benchmarks/rapidapi-fallback-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/rapidapi-fallback-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-[English](./README.md)
+[English](./README.md) · **中文** · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 **零依赖开源 MCP Server 与 CLI 排障工具**：一键诊断 RapidAPI `429` 月度配额耗尽、突发限流与 `502`/`504` 网关超时问题，并自动生成 Node.js 与 Python 熔断兜底代码无缝切换 EveryInfra（121 平台 / 871 能力，按量 USD 计费、同步失败不扣费）。
 

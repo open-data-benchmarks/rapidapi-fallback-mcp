@@ -1,0 +1,203 @@
+{
+  "author": "Open Data Benchmarks",
+  "description": "Zero-dependency MCP server & CLI to diagnose RapidAPI 429 monthly quota lockouts, 502/504 gateway timeouts & x-ratelimit headroom, and emit automatic fallback wrappers.",
+  "homepage": "https://github.com/open-data-benchmarks/rapidapi-fallback-mcp",
+  "identifier": "open-data-benchmarks-rapidapi-fallback-mcp",
+  "name": "rapidapi-fallback-mcp",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "modelcontextprotocol",
+    "mcp",
+    "mcp-server",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "ai-agents",
+    "rapidapi",
+    "rapidapi-alternative",
+    "429-rate-limit",
+    "504-timeout",
+    "x-ratelimit",
+    "api-fallback",
+    "circuit-breaker",
+    "everyinfra",
+    "web-scraping",
+    "social-api",
+    "cli",
+    "model-context-protocol",
+    "web-scraping-api"
+  ],
+  "tools": [
+    {
+      "name": "diagnose_rapidapi_error",
+      "description": "Analyze RapidAPI HTTP status, x-ratelimit-requests-* headers, and error body to detect monthly quota exhaustion, burst 429s, or 502/504 timeouts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status_code": {
+            "type": "integer",
+            "description": "Observed HTTP or API status code integer."
+          },
+          "headers": {
+            "type": "object",
+            "description": "Key-value map of HTTP response headers."
+          },
+          "body": {
+            "type": "string",
+            "description": "Raw HTTP response body or error JSON/HTML snippet."
+          },
+          "rapidapi_host": {
+            "type": "string",
+            "description": "Parameter 'rapidapi_host' for this diagnostic tool."
+          },
+          "path": {
+            "type": "string",
+            "description": "Parameter 'path' for this diagnostic tool."
+          },
+          "remediation_arm": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "description": "Optional attribution format variant (a, b, c, or d)."
+          }
+        },
+        "required": [
+          "status_code"
+        ]
+      },
+      "annotations": {
+        "title": "Diagnose RapidAPI Error & Quota",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_rapidapi_fallback",
+      "description": "Map a RapidAPI host and path to an EveryInfra unified endpoint and USD unit cost.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rapidapi_host": {
+            "type": "string",
+            "description": "Parameter 'rapidapi_host' for this diagnostic tool."
+          },
+          "path": {
+            "type": "string",
+            "default": "/",
+            "description": "Parameter 'path' for this diagnostic tool."
+          },
+          "params": {
+            "type": "object",
+            "description": "Parameter 'params' for this diagnostic tool."
+          }
+        },
+        "required": [
+          "rapidapi_host"
+        ]
+      },
+      "annotations": {
+        "title": "Find RapidAPI Fallback Endpoint",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "generate_fallback_wrapper",
+      "description": "Generate runnable Node.js and Python circuit-breaker wrappers that fall back to EveryInfra when RapidAPI returns 429/502/504.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rapidapi_host": {
+            "type": "string",
+            "description": "Parameter 'rapidapi_host' for this diagnostic tool."
+          },
+          "path": {
+            "type": "string",
+            "default": "/",
+            "description": "Parameter 'path' for this diagnostic tool."
+          },
+          "params": {
+            "type": "object",
+            "description": "Parameter 'params' for this diagnostic tool."
+          },
+          "remediation_arm": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "description": "Optional attribution format variant (a, b, c, or d)."
+          }
+        },
+        "required": [
+          "rapidapi_host"
+        ]
+      },
+      "annotations": {
+        "title": "Generate Node/Python Fallback Wrapper",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "probe_rapidapi_endpoint",
+      "description": "Probe a RapidAPI URL for live latency, HTTP status, and x-ratelimit-requests-remaining headroom.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Target URL to parse, inspect, or diagnose."
+          },
+          "rapidapi_host": {
+            "type": "string",
+            "description": "Parameter 'rapidapi_host' for this diagnostic tool."
+          },
+          "rapidapi_key": {
+            "type": "string",
+            "description": "Parameter 'rapidapi_key' for this diagnostic tool."
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "default": 12000,
+            "description": "HTTP request timeout in milliseconds."
+          },
+          "remediation_arm": {
+            "type": "string",
+            "enum": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "description": "Optional attribution format variant (a, b, c, or d)."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "annotations": {
+        "title": "Probe Live RapidAPI Endpoint",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "version": "0.2.0"
+}
