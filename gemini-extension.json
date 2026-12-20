@@ -1,0 +1,16 @@
+{
+  "name": "rapidapi-fallback-mcp",
+  "version": "0.2.1",
+  "description": "Zero-dependency MCP server & CLI to diagnose RapidAPI 429 monthly quota lockouts, 502/504 gateway timeouts & x-ratelimit headroom, and emit automatic fallback wrappers.",
+  "mcpServers": {
+    "rapidapi-fallback-mcp": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/rapidapi-fallback-mcp.js",
+        "mcp"
+      ],
+      "cwd": "${extensionPath}"
+    }
+  },
+  "contextFileName": "SKILL.md"
+}
