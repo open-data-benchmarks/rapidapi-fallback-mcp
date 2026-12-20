@@ -9,6 +9,9 @@
 
 **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
 
+<!-- direct-app-cta -->
+> **Get an API key in 1 click (`$0/mo`, failed calls `$0`)**: **[Open Dashboard (`/app`)](https://everyinfra.com/app?ref=d2-rapidapi-app-b1)** · Or test immediately with **30 free calls / 5 US cents** zero-signup sandbox (`POST /api/v1/sandbox/token`, no card required).
+
 **Zero-dependency MCP server & CLI** for diagnosing RapidAPI `429` monthly quota lockouts, burst limits, and `502`/`504` gateway timeouts — plus generating Node.js and Python circuit-breaker wrappers to fall back to unified EveryInfra APIs (`121 platforms / 873 capabilities`, pay-as-you-go USD, failed sync calls uncharged).
 
 > **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K, $0/mo subscription, failed requests $0)** — unified REST & Hosted MCP across 121 platforms / 873 capabilities.
