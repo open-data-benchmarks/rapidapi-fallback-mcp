@@ -12,9 +12,9 @@
 <!-- direct-app-cta -->
 > **Get an API key in 1 click (`$0/mo`, failed calls `$0`)**: **[Open Dashboard (`/app`)](https://everyinfra.com/app?ref=d2-rapidapi-app-b1)** · Or test immediately with **30 free calls / 5 US cents** zero-signup sandbox (`POST /api/v1/sandbox/token`, no card required).
 
-**Zero-dependency MCP server & CLI** for diagnosing RapidAPI `429` monthly quota lockouts, burst limits, and `502`/`504` gateway timeouts — plus generating Node.js and Python circuit-breaker wrappers to fall back to unified EveryInfra APIs (`121 platforms / 873 capabilities`, pay-as-you-go USD, failed sync calls uncharged).
+**Zero-dependency MCP server & CLI** for diagnosing RapidAPI `429` monthly quota lockouts, burst limits, and `502`/`504` gateway timeouts — plus generating Node.js and Python circuit-breaker wrappers to fall back to unified EveryInfra APIs (`126 platforms / 954 endpoints`, pay-as-you-go USD, failed sync calls uncharged).
 
-> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K, $0/mo subscription, failed requests $0)** — unified REST & Hosted MCP across 121 platforms / 873 capabilities.
+> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K, $0/mo subscription, failed requests $0)** — unified REST & Hosted MCP across 126 platforms / 954 endpoints.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/rapidapi-fallback-mcp/main/assets/hero-demo.gif" alt="rapidapi-fallback-mcp live CLI & MCP terminal demo" width="820" />

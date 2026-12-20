@@ -8,6 +8,10 @@
 
 [English](./README.md) · [中文](./README.zh-CN.md) · **日本語** · [Русский](./README.ru.md) · [Español](./README.es.md)
 
+
+<!-- direct-app-cta -->
+> **1クリックでAPIキー取得（月額`$0`・失敗リクエスト`$0`・USD従量課金）**: **[ダッシュボード (`/app`) を開く](https://everyinfra.com/app?ref=d2-rapidfb-ja-b1)** · 登録不要の無料サンドボックス（30回 / 5 US cents、`POST /api/v1/sandbox/token`） · [APIドキュメント](https://everyinfra.com/en/docs?ref=d2-rapidfb-ja-b1)
+
 > **RapidAPI 429 クォータ枯渇・502/504 タイムアウト診断＆自動フェイルオーバー生成 MCP サーバー & CLI**
 
 **RapidAPI** の `429` 月間クォータロック、`502`/`504` ゲートウェイ遅延、`x-ratelimit-*` ヘッダー残量をオフライン解析し、本番パイプラインを止めない Python / Node.js 自動フェイルオーバーコードを即座に生成します。
