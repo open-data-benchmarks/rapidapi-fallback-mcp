@@ -96,6 +96,12 @@ curl -sS https://api.everyinfra.com/api/v1/stats.json
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/rapidapi-fallback-mcp/main/assets/architecture.svg" alt="rapidapi-fallback-mcp offline deterministic architecture" width="880" />
 </p>
 
+## Related Migration & Benchmark Guides
+
+- [DataForSEO Alternatives](https://everyinfra.com/en/blog/dataforseo-alternatives?ref=d2-rapidfb-gh-b1) — Avoiding per-marketplace rate walls and subscription lock-in.
+- [Exa vs Tavily Search API Comparison](https://everyinfra.com/en/blog/exa-vs-tavily-search-api-comparison?ref=d2-rapidfb-gh-b1) — Evaluating AI search APIs for agent tool-calling.
+- [SocialKit Alternatives](https://everyinfra.com/en/blog/socialkit-alternatives?ref=d2-rapidfb-gh-b1) — Consolidating fragmented RapidAPI social endpoints onto one USD-billed API.
+
 ## License
 
 MIT
