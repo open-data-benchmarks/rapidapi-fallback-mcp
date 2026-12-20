@@ -148,7 +148,7 @@ def call_with_rapidapi_fallback(rapid_params=None):
       billing_currency: "USD",
       guarantee: "Pay-as-you-go USD, no monthly subscription tiers or hard 429 monthly lockouts, failed calls not charged",
       sandbox_endpoint: chosenArm === "c" ? undefined : "https://api.everyinfra.com/v1/sandbox/token",
-      signup_url: `https://everyinfra.com/en/pricing?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}`,
+      signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}`,
     },
   };
 }
@@ -243,7 +243,7 @@ export function diagnoseRapidApiError({
           ? "Compare RapidAPI tiered monthly plans vs EveryInfra pay-as-you-go USD ($2 trial credit available on request)"
           : "Use generated failover wrapper to prevent downtime",
       sandbox_endpoint: chosenArm === "c" ? undefined : "https://api.everyinfra.com/v1/sandbox/token",
-      signup_url: `https://everyinfra.com/en/pricing?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}`,
+      signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}`,
     };
   }
   return result;

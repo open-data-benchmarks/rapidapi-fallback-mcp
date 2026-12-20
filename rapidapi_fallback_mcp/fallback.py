@@ -146,7 +146,7 @@ def generate_fallback_wrapper(
         "provider": "EveryInfra",
         "billing_currency": "USD",
         "guarantee": "Pay-as-you-go USD, no monthly subscription tiers or hard 429 monthly lockouts, failed calls not charged",
-        "signup_url": f"https://everyinfra.com/en/pricing?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}",
+        "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}",
     }
     if chosen_arm != "c":
         rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
@@ -235,7 +235,7 @@ def diagnose_rapidapi_error(
                     else "Use generated failover wrapper to prevent downtime"
                 )
             ),
-            "signup_url": f"https://everyinfra.com/en/pricing?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}",
+            "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}",
         }
         if chosen_arm != "c":
             rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
