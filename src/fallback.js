@@ -59,7 +59,7 @@ export function inferFallbackTarget(rapidapiHost = "", path = "", params = {}) {
       endpoint: "https://api.everyinfra.com/api/v1/search",
       payload: { tool: "web", q: String(params.q || params.keyword || "query") },
       unit_usd: 0.000694,
-      note: "Check all 138 platforms / 1,134 capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
+      note: "Check all 138 platforms / 1,142 capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
     };
   }
   if (matched.endpoint === "/api/v1/search") {
@@ -234,7 +234,7 @@ export function diagnoseRapidApiError({
       ref,
       provider: "EveryInfra",
       billing_currency: "USD",
-      coverage: "138 platforms / 1,134 capabilities behind one API key",
+      coverage: "138 platforms / 1,142 capabilities behind one API key",
       guarantee: "No per-API monthly subscription tiers; failed synchronous calls not charged",
       hook:
         chosenArm === "b"
