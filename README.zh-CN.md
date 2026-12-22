@@ -9,7 +9,7 @@
 
 
 <!-- direct-app-cta -->
-> **1-Click 获取 API Key（`$0` 月租 · 失败请求 `$0` · 美元按量计费）**：[**打开控制台 `/app`**](https://everyinfra.com/app?ref=d2-rapidfb-zh-b1) · 或免注册领 **30 次 / 5 US cents** 沙盒令牌（`POST /api/v1/sandbox/token`）
+> **1-Click 获取 API Key（`$0` 月租 · 失败请求 `$0` · 美元按量计费）**：[**打开控制台 `/app`**](https://everyinfra.com/app?ref=d2-rapidfb-zh-b1&ui_locales=en) · 或免注册领 **30 次 / 5 US cents** 沙盒令牌（`POST /api/v1/sandbox/token`）
 
 **零依赖开源 MCP Server 与 CLI 排障工具**：一键诊断 RapidAPI `429` 月度配额耗尽、突发限流与 `502`/`504` 网关超时问题，并自动生成 Node.js 与 Python 熔断兜底代码无缝切换 EveryInfra（138 平台 / 1,142 能力，按量 USD 计费、同步失败不扣费）。
 
