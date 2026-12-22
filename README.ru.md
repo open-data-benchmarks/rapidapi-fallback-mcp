@@ -10,7 +10,7 @@
 
 
 <!-- direct-app-cta -->
-> **Получить API-ключ в 1 клик (`$0/мес`, ошибки `$0`, оплата в USD за успешные вызовы)**: **[Открыть `/app`](https://everyinfra.com/app?ref=d2-rapidfb-ru-b1)** · Или бесплатная песочница без регистрации (**30 вызовов / 5 US cents**, `POST /api/v1/sandbox/token`) · [Документация API](https://everyinfra.com/en/docs?ref=d2-rapidfb-ru-b1)
+> **Получить API-ключ в 1 клик (`$0/мес`, ошибки `$0`, оплата в USD за успешные вызовы)**: **[Открыть `/app`](https://everyinfra.com/app?ref=d2-rapidfb-ru-b1)** · Или бесплатная песочница без регистрации (**30 вызовов / 5 US cents**, `POST /api/v1/sandbox/token`) · [Документация API](https://everyinfra.com/app?ref=d2-rapidfb-ru-b1)
 
 > **Диагностика RapidAPI 429/502/504 и генератор автоматического failover — MCP-сервер и CLI**
 
@@ -54,6 +54,6 @@ npx -y rapidapi-fallback-mcp wrap "tiktok-scraper7.p.rapidapi.com" --pretty
 
 ## Безопасность, тарифы USD и лицензия
 
-Ноль внешних зависимостей, ноль сбора ключей, лицензия MIT (подробнее: [SECURITY.md](./SECURITY.md)). Машиночитаемый каталог API с оплатой в USD (121 платформа / 871 метод, `$0/мес` минимум, ошибки `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-rapidapi-a-b1) · [Регистрация](https://everyinfra.com/en/pricing?ref=d2-rapidapi-a-b1).
+Ноль внешних зависимостей, ноль сбора ключей, лицензия MIT (подробнее: [SECURITY.md](./SECURITY.md)). Машиночитаемый каталог API с оплатой в USD (121 платформа / 871 метод, `$0/мес` минимум, ошибки `$0`): [everyinfra.com/agents.md](https://everyinfra.com/agents.md?ref=d2-rapidapi-a-b1) · [Регистрация](https://everyinfra.com/app?ref=d2-rapidapi-a-b1).
 
 <!-- mcp-name: io.github.open-data-benchmarks/rapidapi-fallback-mcp -->
