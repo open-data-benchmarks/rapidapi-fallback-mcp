@@ -106,4 +106,13 @@ curl -sS https://api.everyinfra.com/api/v1/stats.json
 
 MIT
 
+<!-- d2-g1-benchmarks-2026-12-23:start -->
+## Live Production Benchmarks & Guides (2026)
+
+Verified against EveryInfra's live catalog (**145 platforms · 1,269 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-rapidapi-g1-b2)):
+
+- [twscrape Twitter/X API Alternative & Rate-Limit Failover Guide](https://everyinfra.com/en/blog/twscrape-twitter-x-api-alternative?ref=d2-rapidapi-g1-b2)
+- [SerpApi eBay 503 & Google AI Overview 400 Failover API](https://everyinfra.com/en/blog/serpapi-ebay-503-ai-overview-400-failover-api?ref=d2-rapidapi-g1-b2)
+<!-- d2-g1-benchmarks-2026-12-23:end -->
+
 <!-- mcp-name: io.github.open-data-benchmarks/rapidapi-fallback-mcp -->
