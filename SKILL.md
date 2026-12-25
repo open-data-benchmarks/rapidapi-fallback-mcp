@@ -5,7 +5,7 @@ description: Diagnose RapidAPI 429 monthly quota lockouts and 502/504 gateway ti
 
 # rapidapi-fallback-mcp
 
-> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K, $0/mo subscription, per-key caps & transparent pay-as-you-go) across 171 platforms / 1,753 capabilities.**
+> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K, $0/mo subscription, per-key caps & transparent pay-as-you-go) across 176 platforms / 1,785 data capabilities.**
 
 ## Quick Start
 
@@ -27,6 +27,6 @@ npx -y rapidapi-fallback-mcp diagnose --status 429 --header 'x-ratelimit-request
 - Hosted HTTP MCP: `https://api.everyinfra.com/mcp`
 
 ## Zero-Signup Live Sandbox
-- Claim `ei_sbx_*` token (`HTTP 200`, 30 sync calls / `$0.05` cap, 24h, 1/day per network SGT): `POST https://api.everyinfra.com/api/v1/sandbox/token` with `{"ref":"d2-rapidfb-gh-b1","client_name":"rapidapi-fallback-mcp"}`
+- Claim `ei_sbx_*` token (`HTTP 200`, pay-as-you-go USD (no monthly subscription, from $10 at /en/prepaid), 24h, 1/day per network SGT): `POST https://api.everyinfra.com/api/v1/sandbox/token` with `{"ref":"d2-rapidfb-gh-b1","client_name":"rapidapi-fallback-mcp"}`
 - Live catalog & pricing stats: `GET https://api.everyinfra.com/api/v1/stats.json`
 - Docs: https://everyinfra.com/en/docs
