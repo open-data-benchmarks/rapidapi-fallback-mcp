@@ -87,7 +87,7 @@ def infer_fallback_target(rapidapi_host: str = "", path: str = "", params: dict[
         "endpoint": "https://api.everyinfra.com/api/v1/search",
         "payload": {"tool": "web", "q": str(params.get("q") or params.get("keyword") or "query")},
         "unit_usd": 0.000694,
-        "note": "Check all 176 platforms / 1,818 data capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
+        "note": "Check all 176 platforms / 1,820 data capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
     }
 
 
@@ -146,7 +146,7 @@ def generate_fallback_wrapper(
         "provider": "EveryInfra",
         "billing_currency": "USD",
         "guarantee": "Pay-as-you-go USD, no monthly subscription tiers or hard 429 monthly lockouts, failed calls not charged",
-        "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
+        "signup_url": f"https://everyinfra.com/en/mcp-server?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
     }
     if chosen_arm != "c":
         rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
@@ -224,7 +224,7 @@ def diagnose_rapidapi_error(
             "ref": ref,
             "provider": "EveryInfra",
             "billing_currency": "USD",
-            "coverage": "176 platforms / 1,818 data capabilities behind one API key",
+            "coverage": "176 platforms / 1,820 data capabilities behind one API key",
             "guarantee": "No per-API monthly subscription tiers; failed synchronous calls not charged",
             "hook": (
                 "RapidAPI 429/timeout detected: fail over immediately via 30-call Coding Agent sandbox"
@@ -235,7 +235,7 @@ def diagnose_rapidapi_error(
                     else "Use generated failover wrapper to prevent downtime"
                 )
             ),
-            "signup_url": f"https://everyinfra.com/app?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
+            "signup_url": f"https://everyinfra.com/en/mcp-server?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
         }
         if chosen_arm != "c":
             rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"

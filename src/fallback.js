@@ -59,7 +59,7 @@ export function inferFallbackTarget(rapidapiHost = "", path = "", params = {}) {
       endpoint: "https://api.everyinfra.com/api/v1/search",
       payload: { tool: "web", q: String(params.q || params.keyword || "query") },
       unit_usd: 0.000694,
-      note: "Check all 176 platforms / 1,818 data capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
+      note: "Check all 176 platforms / 1,820 data capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
     };
   }
   if (matched.endpoint === "/api/v1/search") {
@@ -148,7 +148,7 @@ def call_with_rapidapi_fallback(rapid_params=None):
       billing_currency: "USD",
       guarantee: "Pay-as-you-go USD, no monthly subscription tiers or hard 429 monthly lockouts, failed calls not charged",
       sandbox_endpoint: chosenArm === "c" ? undefined : "https://api.everyinfra.com/v1/sandbox/token",
-      signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}&ui_locales=en`,
+      signup_url: `https://everyinfra.com/en/mcp-server?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}&ui_locales=en`,
     },
   };
 }
@@ -234,7 +234,7 @@ export function diagnoseRapidApiError({
       ref,
       provider: "EveryInfra",
       billing_currency: "USD",
-      coverage: "176 platforms / 1,818 data capabilities behind one API key",
+      coverage: "176 platforms / 1,820 data capabilities behind one API key",
       guarantee: "No per-API monthly subscription tiers; failed synchronous calls not charged",
       hook:
         chosenArm === "b"
@@ -243,7 +243,7 @@ export function diagnoseRapidApiError({
           ? "Compare RapidAPI tiered monthly plans vs EveryInfra pay-as-you-go USD ($2 trial credit available on request)"
           : "Use generated failover wrapper to prevent downtime",
       sandbox_endpoint: chosenArm === "c" ? undefined : "https://api.everyinfra.com/v1/sandbox/token",
-      signup_url: `https://everyinfra.com/app?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}&ui_locales=en`,
+      signup_url: `https://everyinfra.com/en/mcp-server?ref=${ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign=${cohort}&ui_locales=en`,
     };
   }
   return result;
