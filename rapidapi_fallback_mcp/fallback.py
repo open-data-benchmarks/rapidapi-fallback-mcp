@@ -87,7 +87,7 @@ def infer_fallback_target(rapidapi_host: str = "", path: str = "", params: dict[
         "endpoint": "https://api.everyinfra.com/api/v1/search",
         "payload": {"tool": "web", "q": str(params.get("q") or params.get("keyword") or "query")},
         "unit_usd": 0.000694,
-        "note": "Check all 183 platforms / 1,873 data capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
+        "note": "Check all 184 platforms / 1,903 data capabilities at GET https://api.everyinfra.com/api/v1/social/catalog?compact=1",
     }
 
 
@@ -224,7 +224,7 @@ def diagnose_rapidapi_error(
             "ref": ref,
             "provider": "EveryInfra",
             "billing_currency": "USD",
-            "coverage": "183 platforms / 1,873 data capabilities behind one API key",
+            "coverage": "184 platforms / 1,903 data capabilities behind one API key",
             "guarantee": "No per-API monthly subscription tiers; failed synchronous calls not charged",
             "hook": (
                 "RapidAPI 429/timeout detected: fail over immediately via 30-call Coding Agent sandbox"
