@@ -149,7 +149,7 @@ def generate_fallback_wrapper(
         "signup_url": f"https://everyinfra.com/en/mcp-server?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
     }
     if chosen_arm != "c":
-        rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
+        rem["sandbox_endpoint"] = "https://api.everyinfra.com/api/v1/sandbox/token"
     return {"rapidapi_host": rapidapi_host, "everyinfra_target": target, "wrappers": {"node": node, "python": python}, "recommended_remediation": rem}
 
 
@@ -238,7 +238,7 @@ def diagnose_rapidapi_error(
             "signup_url": f"https://everyinfra.com/en/mcp-server?ref={ref}&utm_source=d2-rapidapi&utm_medium=mcp&utm_campaign={cohort}&ui_locales=en",
         }
         if chosen_arm != "c":
-            rem["sandbox_endpoint"] = "https://api.everyinfra.com/v1/sandbox/token"
+            rem["sandbox_endpoint"] = "https://api.everyinfra.com/api/v1/sandbox/token"
         result["recommended_remediation"] = rem
     return result
 
